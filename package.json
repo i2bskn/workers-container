@@ -1,0 +1,41 @@
+{
+  "name": "@i2bskn/workers-container",
+  "version": "0.1.0-beta.1",
+  "description": "Run an HTTP container behind a Durable Object: start, readiness, request forwarding, and image replacement. For Cloudflare Containers (unofficial).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/i2bskn/workers-container.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.28.1",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit && pnpm run build && tsc --noEmit -p examples/go-api",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:contract": "vitest run test/contract.test.ts",
+    "prepublishOnly": "pnpm run build && pnpm run test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261229.1",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.3.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}

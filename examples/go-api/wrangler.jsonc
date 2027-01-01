@@ -1,0 +1,20 @@
+{
+  "name": "go-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false, // Served only on a custom domain. Without this, workers.dev reaches it too
+  "containers": [
+    {
+      "class_name": "Api",
+      "scheduling_policy": "durable_object",
+      "images": { "api": { "dockerfile": "./Dockerfile" } },
+    },
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "API", "class_name": "Api" }],
+    // With the default (deferred), a running Durable Object can keep the old code for up to 5 minutes
+    "code_update_strategy": { "mode": "immediate" },
+  },
+  "exports": { "Api": { "type": "durable-object", "storage": "sqlite" } },
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+}
