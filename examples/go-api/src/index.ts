@@ -9,6 +9,7 @@ interface Env {
 export class Api extends DurableObject<Env> {
   private readonly container = createContainerHandler(this.ctx, {
     image: this.ctx.container!.images.api,
+    namespace: this.env.API,
     port: 8080,
     readinessPath: "/health",
     revision: this.env.CF_VERSION_METADATA.id,

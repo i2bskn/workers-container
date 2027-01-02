@@ -1,7 +1,7 @@
 {
   "name": "@i2bskn/workers-container",
-  "version": "0.1.0-beta.1",
-  "description": "Run an HTTP container behind a Durable Object: start, readiness, request forwarding, and image replacement. For Cloudflare Containers (unofficial).",
+  "version": "0.1.0-beta.2",
+  "description": "Run an HTTP container behind a Durable Object: start, readiness, request forwarding, and image replacement that switches once the new container is ready. For Cloudflare Containers (unofficial).",
   "license": "MIT",
   "repository": {
     "type": "git",
